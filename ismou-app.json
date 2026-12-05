@@ -6,7 +6,7 @@
   "icon": "icon.svg",
   "runtime": 1,
   "bundle": {
-    "url": "https://github.com/ismou-workspace/calendar/releases/download/v0.1.2/ismou-calendar-0.1.2.tar.gz",
-    "sha256": "fb54b2a6414474c6db121e583f2f6f81c91bc8c2a270848caffd71ac2a8f60e9"
+    "url": "https://github.com/ismou-workspace/calendar/releases/download/v0.2.0/ismou-calendar-0.2.0.tar.gz",
+    "sha256": "1998cef2183b2c3ccd3b7faf26c3222ac48f4e96b695d5a1776a495cd08379fc"
   }
 }
