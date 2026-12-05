@@ -14,3 +14,7 @@ pnpm add @ismou-workspace/calendar-contracts
 
 - [The platform's documentation](https://github.com/ismou-workspace/sdk/tree/main/docs): architecture, conventions, design system.
 - [Source](https://github.com/ismou-workspace/calendar/tree/main/contracts)
+
+## License
+
+[MIT](LICENSE)
