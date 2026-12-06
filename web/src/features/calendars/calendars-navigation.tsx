@@ -176,8 +176,7 @@ export function CalendarsNavigation() {
     [calendarList, account.id, appId],
   );
   const owners = useDirectoryAccounts(groups?.shared.map((calendar) => calendar.ownerId) ?? []);
-  const birthdaysUnavailable = birthdays.status === 'unavailable';
-  const birthdaysShown = !hidden.has(BIRTHDAYS_KEY) && !birthdaysUnavailable;
+  const birthdaysShown = !hidden.has(BIRTHDAYS_KEY);
 
   return (
     <SidebarNav label={t.navigation}>
@@ -194,23 +193,19 @@ export function CalendarsNavigation() {
       {groups?.providers.map((group) => (
         <CalendarGroupSection key={group.provider.id} group={group} />
       ))}
-      <SidebarNavSection label={t.other}>
-        <SidebarNavItem
-          icon={<ColorDot color={BIRTHDAYS_COLOR} hollow={!birthdaysShown} />}
-          aria-pressed={birthdaysShown}
-          disabled={birthdaysUnavailable}
-          title={
-            birthdaysUnavailable
-              ? t.birthdaysUnavailable
-              : birthdaysShown
-                ? t.hideBirthdays
-                : t.showBirthdays
-          }
-          onClick={() => toggleHidden(BIRTHDAYS_KEY)}
-        >
-          {t.birthdays}
-        </SidebarNavItem>
-      </SidebarNavSection>
+      {/* The birthdays of the account's contacts: once it has contacts to read. */}
+      {birthdays.status === 'available' && (
+        <SidebarNavSection label={t.other}>
+          <SidebarNavItem
+            icon={<ColorDot color={BIRTHDAYS_COLOR} hollow={!birthdaysShown} />}
+            aria-pressed={birthdaysShown}
+            title={birthdaysShown ? t.hideBirthdays : t.showBirthdays}
+            onClick={() => toggleHidden(BIRTHDAYS_KEY)}
+          >
+            {t.birthdays}
+          </SidebarNavItem>
+        </SidebarNavSection>
+      )}
     </SidebarNav>
   );
 }

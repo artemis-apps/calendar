@@ -34,8 +34,6 @@ export const fr: Translation<CalendarMessages> = {
     birthdays: 'Anniversaires',
     showBirthdays: 'Afficher les anniversaires',
     hideBirthdays: 'Masquer les anniversaires',
-    birthdaysUnavailable:
-      'Anniversaires indisponibles : l’agenda ne peut pas lire vos contacts, ou aucune application ne répond pour eux.',
     show: (name: string) => `Afficher ${name}`,
     hide: (name: string) => `Masquer ${name}`,
     sharedBy: (owner: string) => `Partagé par ${owner}`,

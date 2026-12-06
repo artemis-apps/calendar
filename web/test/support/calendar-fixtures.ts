@@ -4,7 +4,7 @@ import {
   type CalendarEvent,
   EVENT_TYPE_ID,
 } from '@ismou-workspace/calendar-contracts';
-import { CONTACT_TYPE_ID, type Contact } from '@ismou-workspace/contacts-contracts';
+import { CONTACT_TYPE_ID, type Contact, ContactSchema } from '@ismou-workspace/contacts-contracts';
 import type { Account, EntityPointer, ProviderSummary } from '@ismou-workspace/contracts';
 import type {
   CalendarEntity,
@@ -123,7 +123,8 @@ export function event(
 }
 
 export function contact(id: string, firstName: string, birthday: string | null): ContactEntity {
-  const data: Contact = {
+  // Version 1's fields: the schema gives the rest their defaults.
+  const data: Contact = ContactSchema.parse({
     firstName,
     lastName: '',
     email: null,
@@ -132,7 +133,7 @@ export function contact(id: string, firstName: string, birthday: string | null):
     birthday,
     avatar: { kind: 'generated', seed: '9c0b8a7d-6e5f-4a3b-9c2d-1e0f9a8b7c6d' },
     createdBy: { accountId: ADA.id, appId: 'contacts' },
-  };
+  });
   return {
     type: CONTACT_TYPE_ID,
     providerId: 'contacts',

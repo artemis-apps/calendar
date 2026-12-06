@@ -12,9 +12,9 @@ import { VIEWER_TIME_ZONE } from './use-events';
 export interface Birthdays {
   /**
    * `unavailable` without `contacts.contact:read`, or when no provider of contacts answers;
-   * `loading` until the contacts come.
+   * `none` when the account has no contacts; `loading` until the contacts come.
    */
-  status: 'available' | 'unavailable' | 'loading';
+  status: 'available' | 'none' | 'unavailable' | 'loading';
   occurrences: BirthdayOccurrence[];
   /** The providers of the contacts: where a birthday is changed. */
   providers: ProviderSummary[];
@@ -36,6 +36,7 @@ export function useBirthdays(range: DateRange): Birthdays {
     if (!providers.some((provider) => provider.available)) {
       return { status: 'unavailable', occurrences: [], providers };
     }
+    if (contacts.data.entities.length === 0) return { status: 'none', occurrences: [], providers };
     return {
       status: 'available',
       providers,

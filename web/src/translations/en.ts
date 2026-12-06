@@ -32,8 +32,6 @@ export const en = {
     birthdays: 'Birthdays',
     showBirthdays: 'Show the birthdays',
     hideBirthdays: 'Hide the birthdays',
-    birthdaysUnavailable:
-      'Birthdays are unavailable: the calendar may not read your contacts, or no app answers for them.',
     show: (name: string) => `Show ${name}`,
     hide: (name: string) => `Hide ${name}`,
     sharedBy: (owner: string) => `Shared by ${owner}`,

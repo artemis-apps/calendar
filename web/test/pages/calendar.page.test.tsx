@@ -238,15 +238,16 @@ describe('CalendarPage', () => {
     );
   });
 
-  it('shows the contacts’ birthdays, or says they are unavailable', async () => {
+  it('shows the contacts’ birthdays, and no birthday calendar without contacts to read', async () => {
     renderApp();
     expect(await screen.findByRole('button', { name: /Linus’s birthday/ })).toBeDefined();
+    expect(screen.getByRole('button', { name: 'Birthdays' })).toBeDefined();
     cleanup();
     vi.unstubAllGlobals();
 
     renderApp(EVERYTHING.filter((permission) => permission !== 'contacts.contact:read'));
-    const birthdays = await screen.findByRole('button', { name: 'Birthdays' });
-    expect((birthdays as HTMLButtonElement).disabled).toBe(true);
+    expect((await screen.findAllByRole('button', { name: /Standup/ })).length).toBeGreaterThan(0);
+    expect(screen.queryByRole('button', { name: 'Birthdays' })).toBeNull();
     expect(screen.queryByRole('button', { name: /Linus’s birthday/ })).toBeNull();
   });
 });
